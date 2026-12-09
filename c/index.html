@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Fold &amp; Flick challenge</title>
+<meta property="og:title" content="A Fold &amp; Flick challenge">
+<meta property="og:description" content="Fold it. Flick it. Fly it. Can you beat my flight?">
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 18px; line-height: 1.5; color: #24383e; background: #fff6df; text-align: center; }
+  h1 { font-size: 30px; margin-bottom: 6px; }
+  .code { font: 600 20px ui-monospace, Menlo, monospace; background: #fff; border-radius: 12px; padding: 12px; margin: 18px 0; word-break: break-all; }
+  .btn { display: block; margin: 12px auto; padding: 16px; border-radius: 16px; font-weight: 700; font-size: 19px; text-decoration: none; border: 0; width: 100%; max-width: 360px; cursor: pointer; }
+  .open { background: #ffd381; color: #24383e; }
+  .get { background: #376c67; color: #fff6df; }
+  .copy { background: #fff; color: #24383e; }
+  .small { color: #6f8582; font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>✈️ Fold &amp; Flick</h1>
+<p>A friend sent you a flight. Open it in the game to fly their plane, course or challenge.</p>
+<div class="code" id="code">No code in this link.</div>
+<a class="btn open" id="open" href="#">Open in Fold &amp; Flick</a>
+<a class="btn get" id="get" href="#">Get Fold &amp; Flick (free)</a>
+<button class="btn copy" id="copy">Copy the code</button>
+<p class="small">Already have the game and the button doesn't open it? Copy the code, then in the game tap
+Ways to play, then Enter a code.</p>
+<script>
+  // The App Store page. Fill in APP_ID once the app is live (the number in its apps.apple.com link).
+  var APP_ID = "";
+  var store = APP_ID
+    ? "https://apps.apple.com/app/id" + APP_ID
+    : "itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term=" + encodeURIComponent("Fold & Flick");
+  document.getElementById("get").href = store;
+  var code = decodeURIComponent(location.hash.replace(/^#/, "")).trim();
+  if (/^[A-Z0-9-]{6,}$/i.test(code)) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = "foldandflick://c/" + encodeURIComponent(code);
+  } else {
+    code = "";
+    document.getElementById("open").style.display = "none";
+    document.getElementById("copy").style.display = "none";
+  }
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText(code).then(function () {
+      document.getElementById("copy").textContent = "Copied!";
+    });
+  };
+</script>
+</body>
+</html>
